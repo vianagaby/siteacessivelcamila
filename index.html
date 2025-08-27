@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jorge & Mateus — Site Acessível para Todes</title>
+  <meta name="description" content="Site acessível em uma única página sobre a dupla sertaneja Jorge & Mateus: história, discografia, agenda de shows, mídia e contato." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    /* === MANTIDA A MESMA ESTILIZAÇÃO ACESSÍVEL === */
+    :root {
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --muted: #525252;
+      --brand: #0d9488;
+      --brand-contrast: #ffffff;
+      --card: #f5f5f5;
+      --border: #e5e5e5;
+      --focus: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0b;
+        --fg: #f5f5f5;
+        --muted: #cfcfcf;
+        --brand: #14b8a6;
+        --brand-contrast: #062221;
+        --card: #111213;
+        --border: #222;
+        --focus: #60a5fa;
+      }
+    }
+    [data-theme="high-contrast"] {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #eee;
+      --brand: #ffd400;
+      --brand-contrast: #000;
+      --card: #000;
+      --border: #fff;
+      --focus: #ff7a00;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin-inline: auto; padding: 1rem; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(6px);
+    }
+    nav ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+    nav a { text-decoration: none; color: var(--fg); padding: .5rem .75rem; border-radius: .75rem; }
+    nav a:hover { background: var(--border); }
+    .brand {
+      display: flex; align-items: center; gap: .75rem; font-weight: 800;
+      font-size: clamp(1.1rem, 1.5vw + 1rem, 1.6rem);
+    }
+    .controls { display: flex; gap: .5rem; align-items: center; }
+    .btn { border: 2px solid var(--brand); background: var(--brand); color: var(--brand-contrast); padding: .5rem .9rem; border-radius: .75rem; cursor: pointer; font-weight: 600; }
+    .btn.secondary { background: transparent; color: var(--fg); }
+    .btn:hover { filter: brightness(1.05); }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { position: fixed; left: 1rem; top: 1rem; background: var(--brand); color: var(--brand-contrast); padding: .5rem .75rem; border-radius: .5rem; }
+    main { display: grid; gap: 2rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem; }
+    h2 { font-size: clamp(1.25rem, 1vw + 1.25rem, 1.75rem); }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card { border: 1px solid var(--border); background: var(--bg); border-radius: .75rem; padding: 1rem; }
+    figcaption { font-size: .95rem; color: var(--muted); margin-top: .5rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: .6rem; }
+    footer { border-top: 1px solid var(--border); margin-top: 2rem; }
+    .muted { color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+<header>
+  <div class="container" style="display:flex;gap:1rem;align-items:center;justify-content:space-between;">
+    <div class="brand" aria-label="Jorge e Mateus — página inicial">
+      <span>🎵 Jorge &amp; Mateus</span>
+    </div>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#discografia">Discografia</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#midia">Mídia</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <button class="btn secondary" id="btnFonte">Aumentar fonte</button>
+      <button class="btn secondary" id="btnContraste">Alto contraste</button>
+      <button class="btn" id="btnPausaAnim">Reduzir movimento</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="container">
+  <h1 class="sr-only">Site acessível sobre a dupla Jorge & Mateus</h1>
+
+  <section id="sobre">
+    <h2>Sobre a dupla</h2>
+    <p>
+Jorge & Mateus são uma das duplas sertanejas mais 
+consagradas do Brasil, reconhecidos por unir romantismo e modernidade em suas músicas. 
+Naturais de Itumbiara, Goiás, começaram a cantar juntos em 2005 e rapidamente se destacaram 
+no cenário nacional.
+
+O sucesso veio com canções que se tornaram verdadeiros hinos, 
+como “Pode Chorar”, “Amo Noite e Dia”, “Logo Eu” e “Sosseguei”. Com shows lotados,
+ milhões de visualizações e streams, além de diversos álbuns e DVDs ao vivo, a dupla 
+ consolidou-se como referência no sertanejo universitário.
+
+Com carisma e talento, Jorge & Mateus continuam a encantar fãs por todo o país,
+ mantendo a essência romântica e explorando novas sonoridades, sem perder a conexão que os 
+ tornou ícones da música brasileira.    </p>
+
+    <div class="grid">
+      <figure class="card">
+        <img src="img/showjm.jpeg" alt="Jorge & Mateus se apresentando ao vivo" width="400" height="400" />
+        <figcaption>Show da dupla Jorge &amp; Mateus.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/3e5b9a0-jorge-e-mateus-1024x683.avif" alt="Retrato promocional de Jorge & Mateus" width="400" height="400" />
+
+      </figure>
+    </div>
+  </section>
+
+  <section id="discografia">
+    <h2>Discografia</h2>
+    <div class="grid">
+      <figure class="card">
+        <img src="img/Encarte Jorge e Mateus Ao vivo em Jurerê.jpg" alt="Capa do álbum Os Anfitriões" width="300" height="300" />
+        <figcaption><strong>A hora é agora</strong> — 2012</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="img/album-como-sempre-feito-nunca.jpg" alt="Capa do álbum Terra sem Celeiro" width="300" height="300" />
+        <figcaption><strong>Como sempre feito nunca</strong> — 2016</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="agenda">
+    <h2>Agenda de shows</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th><th>Cidade</th><th>Local</th><th>Ingressos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>20/08/2025</td><td>Goiânia, GO</td><td>Estádio Serra Dourada</td><td><a href="#">Comprar</a></td></tr>
+        <tr><td>28/08/2025</td><td>São Paulo, SP</td><td>Allianz Parque</td><td><a href="#">Comprar</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="midia">
+    <h2>Mídia e links oficiais</h2>
+    <ul>
+      <li><a href="https://jorgeemateus.com.br/" target="_blank" rel="noopener">Site oficial</a></li>
+      <li><a href="https://www.instagram.com/jorgeemateus/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/user/jorgeemateusoficial" target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <form>
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" required />
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required />
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Jorge & Mateus</strong> — site acessível para todos.</p>
+  </div>
+</footer>
+
+<script>
+  const btnFonte = document.getElementById('btnFonte');
+  const btnContraste = document.getElementById('btnContraste');
+  const btnPausaAnim = document.getElementById('btnPausaAnim');
+
+  btnFonte.addEventListener('click', () => {
+    document.body.style.fontSize = '110%';
+  });
+
+  btnContraste.addEventListener('click', () => {
+    document.documentElement.setAttribute('data-theme', 'high-contrast');
+  });
+
+  btnPausaAnim.addEventListener('click', () => {
+    document.documentElement.style.scrollBehavior = 'auto';
+  });
+</script>
+</body>
+</html>
